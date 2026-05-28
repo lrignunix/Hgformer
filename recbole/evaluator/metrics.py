@@ -130,7 +130,7 @@ class MRR(TopkMetric):
         return metric_dict
     def metric_info(self, pos_index):
         idxs = pos_index.argmax(axis=1)
-        result = np.zeros_like(pos_index, dtype=np.cfloat)
+        result = np.zeros_like(pos_index, dtype=np.complex128)
         for row, idx in enumerate(idxs):
             if pos_index[row, idx] > 0:
                 result[row, idx:] = 1 / (idx + 1)
@@ -269,12 +269,12 @@ class NDCG(TopkMetric):
     def metric_info(self, pos_index, pos_len):
         len_rank = np.full_like(pos_len, pos_index.shape[1])
         idcg_len = np.where(pos_len > len_rank, len_rank, pos_len)
-        iranks = np.zeros_like(pos_index, dtype=np.cfloat)
+        iranks = np.zeros_like(pos_index, dtype=np.complex128)
         iranks[:, :] = np.arange(1, pos_index.shape[1] + 1)
         idcg = np.cumsum(1.0 / np.log2(iranks + 1), axis=1)
         for row, idx in enumerate(idcg_len):
             idcg[row, idx:] = idcg[row, idx - 1]
-        ranks = np.zeros_like(pos_index, dtype=np.cfloat)
+        ranks = np.zeros_like(pos_index, dtype=np.complex128)
         ranks[:, :] = np.arange(1, pos_index.shape[1] + 1)
         dcg = 1.0 / np.log2(ranks + 1)
         dcg = np.cumsum(np.where(pos_index, dcg, 0), axis=1)

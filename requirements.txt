@@ -1,0 +1,12 @@
+geoopt
+einops
+numpy
+scipy
+pandas
+scikit-learn
+pyyaml
+tqdm
+tensorboard
+colorlog
+tabulate
+matplotlib

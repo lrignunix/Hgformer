@@ -25,6 +25,18 @@ class GeneralGraphDataset(RecBoleDataset):
     def __init__(self, config):
         super().__init__(config)
 
+    def get_interactions(self):
+        """Return flat user/item interaction tensors used by Hgformer popularity analysis."""
+        user_interactions = self.inter_feat[self.uid_field]
+        item_interactions = self.inter_feat[self.iid_field]
+
+        if not torch.is_tensor(user_interactions):
+            user_interactions = torch.tensor(user_interactions)
+        if not torch.is_tensor(item_interactions):
+            item_interactions = torch.tensor(item_interactions)
+
+        return user_interactions.long(), item_interactions.long()
+
     if recbole.__version__ == "1.1.1":
 
         def save(self):
